@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "templateId": "mapa-de-danos-do-acervo",
+  "title": "Mapa de Danos do Acervo",
+  "purpose": "Registrar vistorias sucessivas de uma peça de acervo sobre a mesma fotografia, localizar cada alteração e apresentar o que surgiu, persistiu ou saiu do registro entre duas vistorias.",
+  "audience": "Museus comunitários, ateliês e coleções didáticas que precisam documentar observações visuais sem enviar suas imagens a um serviço externo.",
+  "workflow": ["Abrir a prancha demonstrativa original ou uma imagem raster local", "Marcar retângulos na imagem por ponteiro ou por coordenadas no formulário acessível", "Classificar a observação, atribuir severidade e deixar uma nota", "Reabrir a vistoria anterior e fazer uma nova sobre a mesma imagem", "Comparar marcações e cobertura da imagem, imprimir a prancha e salvar o projeto em JSON"],
+  "deliverables": ["Área de trabalho com fotografia, sobreposições e seleção vinculada à lista", "Comparação de vistorias com histórico preservado", "Cobertura anotada com a união das áreas, sem somar duas vezes os trechos sobrepostos", "Relatório imprimível com legenda e tabela textual acessível", "Arquivo JSON portável com metadados e anotações, sem incorporar fotografias pessoais", "Exemplo ficcional e composição visual originais, documentação, licença e testes offline"],
+  "semantics": "A referência é a imagem original com sua largura, altura e impressão digital local. Retângulos são registrados em pixels da imagem e permanecem na mesma posição ao redimensionar a tela. A área coberta é uma fração da imagem, sem equivalência automática a uma medida física da peça. Um identificador de anotação persistente permite comparar a geometria, classe, severidade e nota entre registros.",
+  "constraints": ["Processar imagens raster locais, sem transmissão, scripts embutidos ou serviços de IA", "Recusar uma imagem com impressão digital ou dimensões diferentes ao reabrir o projeto", "Registrar observações sem diagnosticar causas nem prescrever tratamentos", "Uma marcação retirada significa somente que saiu do registro; não comprova restauração física", "A importação, o fechamento da janela e a exportação não publicam ou compartilham a foto"],
+  "license": "MIT"
+}

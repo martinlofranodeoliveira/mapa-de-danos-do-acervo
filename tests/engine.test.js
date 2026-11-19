@@ -1,0 +1,16 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {simulate} from '../src/engine.js';
+const load=p=>readFileSync(new URL(p,import.meta.url));const spec=JSON.parse(load('../CONTRACT.json')),example=JSON.parse(load('../examples/cenario.json'));
+const empty={schemaVersion:1,width:6,height:5,before:[],after:[]};const marker=(id,x,w)=>({id,x,y:1,w,h:2,kind:'outro',level:1,note:''});
+test('accepts the documented contract example',()=>assert.deepEqual(simulate(spec.input),spec.output));
+test('handles empty inspections',()=>assert.deepEqual(simulate(empty),{schemaVersion:1,imagePixels:30,beforePixels:0,afterPixels:0,added:[],removed:[],updated:[],unchanged:[]}));
+test('unions a pair of partially overlapping rectangles',()=>assert.equal(simulate({...empty,after:[marker('A',0,3),marker('B',2,3)]}).afterPixels,10));
+test('tracks an unchanged annotation across inspections',()=>{const a=marker('A',0,2);assert.deepEqual(simulate({...empty,before:[a],after:[a]}).unchanged,['A']);});
+test('rejects out-of-image rectangles',()=>assert.throws(()=>simulate({...empty,after:[marker('A',5,3)]})));
+test('rejects duplicate ids in an inspection',()=>assert.throws(()=>simulate({...empty,after:[marker('A',0,2),marker('A',3,2)]})));
+test('repeated evaluations preserve the input',()=>{const copy=structuredClone(spec.input);assert.deepEqual(simulate(copy),simulate(spec.input));assert.deepEqual(copy,spec.input);});
+test('sample records observations observed across two inspections',()=>{const r=simulate({schemaVersion:1,width:example.photo.width,height:example.photo.height,before:example.before,after:example.after});assert.deepEqual(r.added,['M03']);assert.deepEqual(r.updated,['M01']);assert.deepEqual(r.unchanged,['M02']);});
+test('document refers to the exact original demonstration image',()=>{assert.equal(createHash('sha256').update(load('../assets/estudo-ceramico.webp')).digest('hex'),example.photo.sha256);});

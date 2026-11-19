@@ -1,0 +1,64 @@
+{
+  "format": "acervo-v1",
+  "title": "Estudo em cerâmica",
+  "photo": {
+    "sha256": "a5f7ac02ca4a9449927aadc65ad779c6d896d3d4c2e4f5893802f069fe4f2da3",
+    "width": 840,
+    "height": 560
+  },
+  "before": [
+    {
+      "id": "M01",
+      "x": 470,
+      "y": 63,
+      "w": 57,
+      "h": 116,
+      "kind": "fissura",
+      "level": 2,
+      "note": "Traço fino no quadrante superior direito."
+    },
+    {
+      "id": "M02",
+      "x": 296,
+      "y": 372,
+      "w": 77,
+      "h": 58,
+      "kind": "mancha",
+      "level": 1,
+      "note": "Depósito superficial aparente no esmalte."
+    }
+  ],
+  "after": [
+    {
+      "id": "M01",
+      "x": 470,
+      "y": 63,
+      "w": 57,
+      "h": 143,
+      "kind": "fissura",
+      "level": 2,
+      "note": "Traço fino no quadrante superior direito."
+    },
+    {
+      "id": "M02",
+      "x": 296,
+      "y": 372,
+      "w": 77,
+      "h": 58,
+      "kind": "mancha",
+      "level": 1,
+      "note": "Depósito superficial aparente no esmalte."
+    },
+    {
+      "id": "M03",
+      "x": 196,
+      "y": 352,
+      "w": 55,
+      "h": 79,
+      "kind": "fissura",
+      "level": 1,
+      "note": "Marca linear próxima à borda esquerda."
+    }
+  ],
+  "history": []
+}

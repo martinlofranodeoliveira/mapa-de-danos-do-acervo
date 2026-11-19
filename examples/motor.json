@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "width": 10,
+  "height": 8,
+  "before": [
+    {
+      "id": "A",
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 2,
+      "kind": "outro",
+      "level": 1,
+      "note": ""
+    }
+  ],
+  "after": [
+    {
+      "id": "B",
+      "x": 2,
+      "y": 0,
+      "w": 3,
+      "h": 2,
+      "kind": "fissura",
+      "level": 2,
+      "note": "Revisar"
+    },
+    {
+      "id": "A",
+      "x": 0,
+      "y": 0,
+      "w": 4,
+      "h": 2,
+      "kind": "outro",
+      "level": 1,
+      "note": ""
+    }
+  ]
+}
