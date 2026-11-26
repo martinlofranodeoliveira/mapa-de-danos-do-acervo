@@ -2,6 +2,8 @@
 
 Registre observações em uma fotografia de uma peça, acompanhe alterações entre vistorias e imprima uma prancha para o arquivo do acervo. A demonstração inclui um estudo ilustrado original de cerâmica, com três marcações. Abra o repositório em um servidor estático local para começar.
 
+[Comparar dois registros de vistoria na Lofrano Tecnologia](https://lofranotecnologia.com.br/aplicacoes/mapa-de-danos-do-acervo.html)
+
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
