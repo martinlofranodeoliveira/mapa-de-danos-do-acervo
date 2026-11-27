@@ -7,6 +7,7 @@ const summaryNames = { added:'Adicionadas', updated:'Alteradas', removed:'Retira
 const imageHash = 'a5f7ac02ca4a9449927aadc65ad779c6d896d3d4c2e4f5893802f069fe4f2da3';
 const defaultImage = new URL('../assets/estudo-ceramico.webp', import.meta.url).href;
 const sampleURL = new URL('../examples/cenario.json', import.meta.url);
+let nativeSize = false;
 let project, selected = null, view = 'after', imageReady = true, localURL = null, drawing = false, pointer = null, fileRequest = 0;
 
 function announce(text) { $('status').textContent = text; }
@@ -29,7 +30,20 @@ function addCell(tr,tag,value){tr.append(element(tag,value));}
 function styleRect(el,r) {
   for(const [field,dim,val] of [['left','width',r.x],['top','height',r.y],['width','width',r.w],['height','height',r.h]]) el.style[field]=(100*val/project.photo[dim])+'%';
 }
+function showScale() {
+  $('canvas').classList.toggle('native-size', nativeSize && imageReady);
+  $('native-size').disabled = !imageReady;
+  $('native-size').setAttribute('aria-pressed', String(nativeSize && imageReady));
+  $('surface').style.setProperty('--natural-width', project.photo.width + 'px');
+}
+$('native-size').onclick = () => {
+  nativeSize = !nativeSize;
+  showScale();
+  announce(nativeSize ? 'Fotografia em tamanho real.' : 'Fotografia ajustada à prancha.');
+};
+
 function render() {
+  showScale();
   const list=rows(), k=historyIndex(), input=core(project);
   const result=simulate(k<0?input:{...input,before:project.history[k-1]??[],after:list});
   if(!list.some(row=>row.id===selected)) selected=list[0]?.id ?? null;
@@ -46,7 +60,7 @@ function render() {
     const active=row.id===selected, button=element('button',undefined,'record');button.type='button';button.setAttribute('aria-pressed',String(active));
     const description=element('span');description.append(element('strong',types[row.kind]),element('small',`Intensidade ${levels[row.level].toLowerCase()}`));button.append(element('span',row.id,'tag'),description);
     button.onclick=()=>select(row.id,'list');$('list').append(button);
-    const box=element('button',undefined,'box'+(active?' selected':''));box.type='button';box.setAttribute('aria-label',`${row.id} · ${types[row.kind]}`);box.setAttribute('aria-pressed',String(active));box.append(element('b',row.id));box.onclick=()=>select(row.id,'overlay'); styleRect(box,row);$('overlay').append(box);
+    const box=element('button',undefined,'box'+(active?' selected':''));box.classList.toggle('near-top', row.y / project.photo.height < .09);box.type='button';box.setAttribute('aria-label',`${row.id} · ${types[row.kind]}`);box.setAttribute('aria-pressed',String(active));box.append(element('b',row.id));box.onclick=()=>select(row.id,'overlay'); styleRect(box,row);$('overlay').append(box);
   }
   $('selection').textContent=mark?`${mark.id} · ${editing?'vistoria atual':'vistoria anterior'}`:'Nenhuma área selecionada';
   for(const key of ['kind','level','x','y','w','h','note']) { $(key).disabled=!mark||!editing; $(key).value=mark?String(mark[key]):''; }
